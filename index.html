@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Class 11 PCM Study Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050914;--panel:#0b1326;--line:#1b2a4a;--text:#dbe7ff;--dim:#8aa0c8}
+@media(prefers-color-scheme:light){:root{--bg:#eef3ff;--panel:#fff;--line:#c5d3f0;--text:#0d1a33;--dim:#4a5f87}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--text);font:16px/1.6 'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 50% 0,rgba(61,240,255,.18),transparent 60%),radial-gradient(ellipse at 90% 100%,rgba(255,92,138,.14),transparent 50%);z-index:-1}
+.w{max-width:1050px;margin:0 auto;padding:56px 20px}
+h1{font:700 clamp(40px,8vw,84px)/1.02 'Chakra Petch',system-ui,sans-serif;margin:0;letter-spacing:.01em}
+h1 span{background:linear-gradient(90deg,#3df0ff,#b48cff,#ff5c8a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--dim);max-width:560px;margin:16px 0 8px}
+.count{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 16px;margin:10px 0 34px;color:var(--dim)}.count b{color:var(--text);font-family:'Chakra Petch'}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+a.c{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--a);border-radius:14px;padding:22px;transition:box-shadow .2s,transform .2s}
+a.c:hover,a.c:focus-visible{box-shadow:0 0 28px color-mix(in srgb,var(--a) 40%,transparent);transform:translateY(-3px);outline:none}
+a.c h2{font:700 28px 'Chakra Petch';margin:0;color:var(--a)}
+a.c p{margin:6px 0 18px;color:var(--dim);font-size:15px}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--a);transition:width .6s}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--dim);margin-top:8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div class="w">
+<h1>Class 11 <span>PCM + CS</span><br>Study Console</h1>
+<p class="sub">Five subjects, one plan for the final exams. Open a subject, work through its chapters, and use the lab to test ideas.</p>
+<div class="count">Overall progress <b id="all">0%</b></div>
+<div class="g" id="g"></div></div>
+<script>
+const S=[["physics","Physics","#3df0ff","Kinematics to waves, with a projectile lab.",11],["chemistry","Chemistry","#9dff5c","Moles, bonding and reactions, with a mole calculator.",9],["maths","Maths","#b48cff","Trigonometry to calculus, with a live wave grapher.",11],["cs","Computer Science","#ff5c8a","Python and logic, with a gate simulator.",8],["english","English","#ffb347","Hornbill, Snapshots and writing formats.",5]];
+let tot=0,dn=0;
+$g=document.getElementById('g');
+$g.innerHTML=S.map(([id,n,c,d,t])=>{let k=0;try{k=Object.values(JSON.parse(localStorage.getItem('c11-'+id)||'{}')).filter(Boolean).length}catch(e){}
+tot+=t;dn+=k;return `<a class="c" href="${id}.html" style="--a:${c}"><h2>${n}</h2><p>${d}</p><div class="bar"><i style="width:${k/t*100}%"></i></div><div class="meta"><span>${k} of ${t} chapters</span><span>Open</span></div></a>`}).join('');
+document.getElementById('all').textContent=Math.round(dn/tot*100)+'%';
+</script></body></html>
